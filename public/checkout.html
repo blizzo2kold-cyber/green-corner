@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout · Green Corner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container">
+<h1>Checkout</h1>
+<div id="checkout-error" class="alert alert-error hidden"></div>
+<div class="two-col">
+  <div>
+    <section class="card" style="margin-bottom:20px">
+      <h2>1. Shipping address</h2>
+      <div id="addresses"></div>
+      <button class="btn-link" id="show-new-address" type="button">+ Add a new address</button>
+      <form id="new-address" class="hidden" style="margin-top:14px">
+        <div class="field"><label for="a-street">Street</label><input type="text" id="a-street" required></div>
+        <div class="row-3">
+          <div class="field"><label for="a-city">City</label><input type="text" id="a-city" required></div>
+          <div class="field"><label for="a-state">State</label><input type="text" id="a-state" maxlength="2" placeholder="OH" required></div>
+          <div class="field"><label for="a-zip">ZIP</label><input type="text" id="a-zip" placeholder="45402" required></div>
+        </div>
+        <button class="btn btn-dark btn-small" type="submit">Save address</button>
+      </form>
+    </section>
+    <section class="card">
+      <h2>2. Payment method</h2>
+      <div class="pay-options">
+        <label class="option"><input type="radio" name="pay" value="Card" checked> Card</label>
+        <label class="option"><input type="radio" name="pay" value="PayPal"> PayPal</label>
+        <label class="option"><input type="radio" name="pay" value="Cash on Delivery"> Cash on delivery</label>
+      </div>
+      <p class="muted small">This is a class project: no real payment is taken.</p>
+    </section>
+  </div>
+  <aside class="card summary" id="summary"><p class="muted">Loading…</p></aside>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/app.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>

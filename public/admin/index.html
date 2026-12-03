@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin dashboard · Green Corner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<header class="admin-header">
+  <div class="container bar">
+    <span class="logo">Green Corner <span class="small" style="font-family:'Nunito Sans';font-weight:600;color:#C9D8CC">Admin</span></span>
+    <nav aria-label="Admin sections">
+      <button type="button" data-tab="orders" class="active">Orders</button>
+      <button type="button" data-tab="products">Products</button>
+    </nav>
+    <div class="who"><span id="admin-name"></span><button type="button" id="admin-logout">Log out</button></div>
+  </div>
+</header>
+<main class="container">
+  <div class="stats" id="stats"></div>
+
+  <section id="tab-orders">
+    <div class="panel-head">
+      <h2 style="margin:0">Orders</h2>
+      <div class="filters-inline">
+        <label for="status-filter" style="margin:0">Show</label>
+        <select id="status-filter" style="width:auto">
+          <option value="">All orders</option>
+          <option>Pending</option><option>Shipped</option><option>Delivered</option><option>Cancelled</option>
+        </select>
+      </div>
+    </div>
+    <div class="admin-table"><table id="orders-table"></table></div>
+  </section>
+
+  <section id="tab-products" class="hidden">
+    <div class="panel-head">
+      <h2 style="margin:0">Products</h2>
+      <button class="btn btn-primary btn-small" id="add-product" type="button">+ Add product</button>
+    </div>
+    <div class="admin-table"><table id="products-table"></table></div>
+  </section>
+</main>
+
+<div class="modal-bg hidden" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+  <div class="modal">
+    <h2 id="pm-title">Add product</h2>
+    <div id="pm-msg" class="alert alert-error hidden"></div>
+    <form id="product-form">
+      <input type="hidden" id="p-id">
+      <div class="field"><label for="p-name">Name</label><input type="text" id="p-name" required></div>
+      <div class="row">
+        <div class="field"><label for="p-category">Category</label><select id="p-category"></select></div>
+        <div class="field"><label for="p-image">Image</label>
+          <select id="p-image">
+            <option value="/img/plant.svg">Plant</option><option value="/img/succulent.svg">Succulent</option>
+            <option value="/img/pot.svg">Pot</option><option value="/img/soil.svg">Soil / fertilizer</option>
+          </select></div>
+      </div>
+      <div class="row">
+        <div class="field"><label for="p-price">Price ($)</label><input type="number" id="p-price" min="0.01" step="0.01" required></div>
+        <div class="field"><label for="p-stock">Stock</label><input type="number" id="p-stock" min="0" step="1" required></div>
+      </div>
+      <div class="field"><label for="p-desc">Description</label><textarea id="p-desc" rows="3"></textarea></div>
+      <fieldset id="care-fields" style="border:1px solid var(--line);border-radius:10px;padding:12px 14px 4px;margin:0 0 14px">
+        <legend class="small" style="font-weight:700;padding:0 6px">Plant care (Indoor Plants and Succulents only)</legend>
+        <div class="row">
+          <div class="field"><label for="p-care">Care level</label><select id="p-care"><option>Easy</option><option>Medium</option><option>Hard</option></select></div>
+          <div class="field"><label for="p-sun">Sunlight</label><select id="p-sun"><option>Low</option><option>Medium</option><option>Bright Indirect</option><option>Full Sun</option></select></div>
+        </div>
+        <div class="row">
+          <div class="field"><label for="p-water">Watering</label><input type="text" id="p-water" placeholder="Every 7–10 days"></div>
+          <div class="field" style="padding-top:28px"><label class="check"><input type="checkbox" id="p-pet"> Pet safe</label></div>
+        </div>
+      </fieldset>
+      <label class="check" id="active-wrap"><input type="checkbox" id="p-active" checked> Show in the shop</label>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+        <button type="button" class="btn btn-outline" id="pm-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save product</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="../js/app.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

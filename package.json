@@ -1,0 +1,22 @@
+{
+  "name": "green-corner",
+  "version": "1.0.0",
+  "description": "Green Corner: an online plant shop (CS3550 Database Class Group Project)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "setup-db": "node src/setup-db.js",
+    "test": "node tests/api-tests.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mysql2": "^3.26.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "private": true
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My addresses · Green Corner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header id="site-header"></header>
+<main class="container">
+<h1>My addresses</h1>
+<div class="two-col" style="grid-template-columns:1fr 380px">
+  <section id="address-list"><p class="muted">Loading…</p></section>
+  <aside class="card">
+    <h2 id="form-title">Add an address</h2>
+    <div id="addr-msg" class="alert hidden"></div>
+    <form id="addr-form">
+      <input type="hidden" id="a-id">
+      <div class="field"><label for="a-street">Street</label><input type="text" id="a-street" required></div>
+      <div class="field"><label for="a-city">City</label><input type="text" id="a-city" required></div>
+      <div class="row">
+        <div class="field"><label for="a-state">State</label><input type="text" id="a-state" maxlength="2" placeholder="OH" required></div>
+        <div class="field"><label for="a-zip">ZIP</label><input type="text" id="a-zip" placeholder="45402" required></div>
+      </div>
+      <label class="check"><input type="checkbox" id="a-default"> Make this my default address</label>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="btn btn-primary" type="submit">Save address</button>
+        <button class="btn btn-outline hidden" type="button" id="cancel-edit">Cancel</button>
+      </div>
+    </form>
+  </aside>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="js/app.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>

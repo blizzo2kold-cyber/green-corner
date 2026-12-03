@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin login · Green Corner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body style="background:var(--dark)">
+<main class="container" style="padding-top:80px">
+  <div class="form-card">
+    <p class="muted small" style="margin:0">Green Corner</p>
+    <h1>Store admin</h1>
+    <div id="msg" class="alert alert-error hidden"></div>
+    <form id="admin-login">
+      <div class="field"><label for="username">Username or email</label><input type="text" id="username" autocomplete="username" required></div>
+      <div class="field"><label for="password">Password</label><input type="password" id="password" autocomplete="current-password" required></div>
+      <button class="btn btn-dark" type="submit" style="width:100%">Log in to dashboard</button>
+    </form>
+    <p class="muted small" style="margin-top:16px">Demo admin: admin / password123 · <a href="../index.html">Back to the shop</a></p>
+  </div>
+</main>
+<script src="../js/app.js"></script>
+<script>
+document.getElementById('admin-login').addEventListener('submit', async e => {
+  e.preventDefault();
+  const msg = document.getElementById('msg');
+  msg.classList.add('hidden');
+  try {
+    const r = await GC.api('/admin/login', { method: 'POST', body: {
+      username: document.getElementById('username').value,
+      password: document.getElementById('password').value } });
+    localStorage.setItem('gc_admin_token', r.token);
+    localStorage.setItem('gc_admin_user', JSON.stringify(r.user));
+    location.href = 'index.html';
+  } catch (err) {
+    msg.textContent = err.message;
+    msg.classList.remove('hidden');
+  }
+});
+</script>
+</body>
+</html>
